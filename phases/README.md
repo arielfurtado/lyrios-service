@@ -60,7 +60,7 @@ Fases sem dependência entre si podem ser implementadas simultaneamente:
 | Fase | Título | Status | Concluída em |
 |------|--------|--------|-------------|
 | 00 | Setup do Projeto | completed | 2026-06-13 |
-| 01 | Tela de Login | pending | — |
+| 01 | Tela de Login | completed | 2026-06-13 |
 | 02 | CRUD de Apartamentos | pending | — |
 | 03 | CRUD de Funcionários | pending | — |
 | 04 | Página do Funcionário | pending | — |

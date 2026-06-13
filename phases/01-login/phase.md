@@ -1,10 +1,10 @@
 ---
 phase: "01-login"
 title: "Tela de Login"
-status: "pending"
+status: "completed"
 depends_on: ["00-setup"]
 parallel_with: []
-completed_at: null
+completed_at: "2026-06-13T17:41:00Z"
 ---
 
 # Phase 01 — Tela de Login

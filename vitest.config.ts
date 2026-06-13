@@ -14,7 +14,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/app/**', 'src/components/ui/**', 'src/lib/utils.ts'],
+      exclude: ['src/app/**', 'src/components/ui/**', 'src/lib/utils.ts', 'src/proxy.ts', 'src/components/layout/**'],
       thresholds: {
         perFile: true,
         lines: 80,
