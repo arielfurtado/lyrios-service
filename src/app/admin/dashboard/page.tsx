@@ -3,9 +3,9 @@ import { Header } from '@/components/layout/Header'
 export default function AdminDashboard() {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
-      <Header titulo="Admin Dashboard" />
+      <Header />
       <main className="flex-1 p-6">
-        <h1 className="text-2xl font-bold text-gray-900">Dashboard Admin</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
       </main>
     </div>
   )

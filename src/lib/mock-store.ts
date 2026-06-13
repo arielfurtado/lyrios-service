@@ -1,6 +1,6 @@
-import { mockApartamentos } from './mock-data/apartamentos'
-import { mockFuncionarios } from './mock-data/funcionarios'
-import { mockOrdens, mockFotos, mockAprovacoes, mockPagamentos } from './mock-data/ordens'
+import { mockApartments } from './mock-data/apartamentos'
+import { mockEmployees } from './mock-data/funcionarios'
+import { mockOrders, mockPhotos, mockApprovals, mockPayments } from './mock-data/ordens'
 
 type WithId = { id: string }
 
@@ -14,12 +14,12 @@ function getStore(collection: string): Map<string, WithId> {
 }
 
 function seed() {
-  for (const a of mockApartamentos) getStore('apartamentos').set(a.id, a)
-  for (const f of mockFuncionarios) getStore('funcionarios').set(f.id, f)
-  for (const o of mockOrdens) getStore('ordens').set(o.id, o)
-  for (const f of mockFotos) getStore('fotos').set(f.id, f)
-  for (const a of mockAprovacoes) getStore('aprovacoes').set(a.id, a)
-  for (const p of mockPagamentos) getStore('pagamentos').set(p.id, p)
+  for (const a of mockApartments) getStore('apartments').set(a.id, a)
+  for (const e of mockEmployees) getStore('employees').set(e.id, e)
+  for (const o of mockOrders) getStore('orders').set(o.id, o)
+  for (const p of mockPhotos) getStore('photos').set(p.id, p)
+  for (const a of mockApprovals) getStore('approvals').set(a.id, a)
+  for (const p of mockPayments) getStore('payments').set(p.id, p)
 }
 
 seed()

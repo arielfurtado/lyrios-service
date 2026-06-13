@@ -1,75 +1,75 @@
-export type Perfil = 'ADMIN' | 'SUPERVISOR' | 'FUNCIONARIO'
+export type Role = 'ADMIN' | 'SUPERVISOR' | 'EMPLOYEE'
 
-export type StatusOrdem =
-  | 'CRIADA'
-  | 'ALOCADA'
-  | 'AGUARDANDO_APROVACAO'
-  | 'APROVADA'
-  | 'REJEITADA'
+export type OrderStatus =
+  | 'CREATED'
+  | 'ALLOCATED'
+  | 'AWAITING_APPROVAL'
+  | 'APPROVED'
+  | 'REJECTED'
 
-export interface ContaBancaria {
+export interface BankAccount {
   bankName: string
   routingNumber: string
   accountNumber: string
   accountType: 'checking' | 'savings'
 }
 
-export interface Apartamento {
+export interface Apartment {
   id: string
-  codigo: string
-  nome: string
-  endereco: string
-  valorLimpezaBase: number
-  ativo: boolean
+  code: string
+  name: string
+  address: string
+  baseCleaningValue: number
+  active: boolean
 }
 
-export interface Funcionario {
+export interface Employee {
   id: string
-  nome: string
+  name: string
   email: string
-  telefone: string
-  perfil: Perfil
+  phone: string
+  role: Role
   avatarUrl?: string
-  documento?: string
-  contaBancaria?: ContaBancaria
-  ativo: boolean
+  document?: string
+  bankAccount?: BankAccount
+  active: boolean
 }
 
-export interface FotoLimpeza {
+export interface CleaningPhoto {
   id: string
-  ordemId: string
-  dataCaptura: string
+  orderId: string
+  capturedAt: string
   base64?: string
 }
 
-export interface Aprovacao {
+export interface Approval {
   id: string
-  ordemId: string
+  orderId: string
   supervisorId: string
-  decisao: 'APROVADA' | 'REJEITADA'
-  comentario?: string
-  criadaEm: string
+  decision: 'APPROVED' | 'REJECTED'
+  comment?: string
+  createdAt: string
 }
 
-export interface Pagamento {
+export interface Payment {
   id: string
-  ordemId: string
-  funcionarioId: string
-  valorBase: number
-  valorExtra: number
-  observacao?: string
-  pagoEm: string
-  pagoPorId: string
-  cancelado: boolean
-  motivoCancelamento?: string
+  orderId: string
+  employeeId: string
+  baseValue: number
+  extraValue: number
+  notes?: string
+  paidAt: string
+  paidById: string
+  cancelled: boolean
+  cancellationReason?: string
 }
 
-export interface OrdemLimpeza {
+export interface CleaningOrder {
   id: string
-  apartamentoId: string
-  funcionarioId?: string
-  status: StatusOrdem
-  dataAgendada: string
-  observacoes?: string
-  criadaEm: string
+  apartmentId: string
+  employeeId?: string
+  status: OrderStatus
+  scheduledAt: string
+  notes?: string
+  createdAt: string
 }

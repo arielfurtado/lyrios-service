@@ -1,34 +1,34 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { getPerfilFromCookie, rotaPermitida, dashboardPorPerfil, COOKIE_NAME } from '@/lib/auth'
+import { getRoleFromCookie, isRouteAllowed, dashboardByRole, COOKIE_NAME } from '@/lib/auth'
 
-const ROTAS_PROTEGIDAS = ['/admin', '/supervisor', '/funcionario']
+const PROTECTED_ROUTES = ['/admin', '/supervisor', '/employee']
 
-function isRotaProtegida(pathname: string): boolean {
-  return ROTAS_PROTEGIDAS.some((p) => pathname.startsWith(p))
+function isProtectedRoute(pathname: string): boolean {
+  return PROTECTED_ROUTES.some((p) => pathname.startsWith(p))
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  if (!isRotaProtegida(pathname)) {
+  if (!isProtectedRoute(pathname)) {
     return NextResponse.next()
   }
 
   const cookieValue = request.cookies.get(COOKIE_NAME)?.value
-  const perfil = getPerfilFromCookie(cookieValue)
+  const role = getRoleFromCookie(cookieValue)
 
-  if (!perfil) {
+  if (!role) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  if (!rotaPermitida(pathname, perfil)) {
-    return NextResponse.redirect(new URL(dashboardPorPerfil(perfil), request.url))
+  if (!isRouteAllowed(pathname, role)) {
+    return NextResponse.redirect(new URL(dashboardByRole(role), request.url))
   }
 
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/supervisor/:path*', '/funcionario/:path*'],
+  matcher: ['/admin/:path*', '/supervisor/:path*', '/employee/:path*'],
 }

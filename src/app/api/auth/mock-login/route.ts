@@ -1,25 +1,25 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import type { Perfil } from '@/lib/types'
-import { COOKIE_NAME, dashboardPorPerfil } from '@/lib/auth'
+import type { Role } from '@/lib/types'
+import { COOKIE_NAME, dashboardByRole } from '@/lib/auth'
 
-const PERFIS_VALIDOS: Perfil[] = ['ADMIN', 'SUPERVISOR', 'FUNCIONARIO']
+const VALID_ROLES: Role[] = ['ADMIN', 'SUPERVISOR', 'EMPLOYEE']
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
-  const { perfil } = body
+  const { role } = body
 
-  if (!PERFIS_VALIDOS.includes(perfil)) {
-    return NextResponse.json({ ok: false, error: 'perfil inválido' }, { status: 400 })
+  if (!VALID_ROLES.includes(role)) {
+    return NextResponse.json({ ok: false, error: 'invalid role' }, { status: 400 })
   }
 
-  const sessionData = JSON.stringify({ perfil, funcionarioId: `mock-${perfil.toLowerCase()}` })
+  const sessionData = JSON.stringify({ role, employeeId: `mock-${role.toLowerCase()}` })
 
   const response = NextResponse.json({
     ok: true,
-    perfil,
-    funcionarioId: `mock-${perfil.toLowerCase()}`,
-    redirectTo: dashboardPorPerfil(perfil as Perfil),
+    role,
+    employeeId: `mock-${role.toLowerCase()}`,
+    redirectTo: dashboardByRole(role as Role),
   })
 
   response.cookies.set(COOKIE_NAME, sessionData, {

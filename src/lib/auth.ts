@@ -1,19 +1,19 @@
-import type { Perfil } from './types'
+import type { Role } from './types'
 
 const COOKIE_NAME = 'session'
 
-const ROTA_PERFIL: Record<string, Perfil> = {
+const ROUTE_ROLE: Record<string, Role> = {
   '/admin': 'ADMIN',
   '/supervisor': 'SUPERVISOR',
-  '/funcionario': 'FUNCIONARIO',
+  '/employee': 'EMPLOYEE',
 }
 
-export function getPerfilFromCookie(cookieValue: string | undefined): Perfil | null {
+export function getRoleFromCookie(cookieValue: string | undefined): Role | null {
   if (!cookieValue) return null
   try {
     const data = JSON.parse(cookieValue)
-    if (data && (data.perfil === 'ADMIN' || data.perfil === 'SUPERVISOR' || data.perfil === 'FUNCIONARIO')) {
-      return data.perfil as Perfil
+    if (data && (data.role === 'ADMIN' || data.role === 'SUPERVISOR' || data.role === 'EMPLOYEE')) {
+      return data.role as Role
     }
     return null
   } catch {
@@ -21,20 +21,20 @@ export function getPerfilFromCookie(cookieValue: string | undefined): Perfil | n
   }
 }
 
-export function rotaPermitida(rota: string, perfil: Perfil): boolean {
-  for (const [prefixo, perfilRequerido] of Object.entries(ROTA_PERFIL)) {
-    if (rota.startsWith(prefixo)) {
-      return perfil === perfilRequerido
+export function isRouteAllowed(route: string, role: Role): boolean {
+  for (const [prefix, required] of Object.entries(ROUTE_ROLE)) {
+    if (route.startsWith(prefix)) {
+      return role === required
     }
   }
   return true
 }
 
-export function dashboardPorPerfil(perfil: Perfil): string {
-  switch (perfil) {
+export function dashboardByRole(role: Role): string {
+  switch (role) {
     case 'ADMIN': return '/admin/dashboard'
     case 'SUPERVISOR': return '/supervisor/dashboard'
-    case 'FUNCIONARIO': return '/funcionario/dashboard'
+    case 'EMPLOYEE': return '/employee/dashboard'
   }
 }
 

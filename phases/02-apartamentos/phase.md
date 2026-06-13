@@ -1,10 +1,10 @@
 ---
 phase: "02-apartamentos"
 title: "CRUD de Apartamentos"
-status: "pending"
+status: "completed"
 depends_on: ["01-login"]
 parallel_with: ["03-funcionarios"]
-completed_at: null
+completed_at: "2026-06-13T17:52:00Z"
 ---
 
 # Phase 02 — CRUD de Apartamentos

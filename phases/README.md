@@ -61,7 +61,7 @@ Fases sem dependência entre si podem ser implementadas simultaneamente:
 |------|--------|--------|-------------|
 | 00 | Setup do Projeto | completed | 2026-06-13 |
 | 01 | Tela de Login | completed | 2026-06-13 |
-| 02 | CRUD de Apartamentos | pending | — |
+| 02 | CRUD de Apartamentos | completed | 2026-06-13 |
 | 03 | CRUD de Funcionários | pending | — |
 | 04 | Página do Funcionário | pending | — |
 | 05 | Admin cria Ordem de Limpeza | pending | — |
