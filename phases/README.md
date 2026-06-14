@@ -1,6 +1,6 @@
 # Phases — Plataforma de Gestão de Limpeza Airbnb
 
-Sistema de gestão para empresa de limpeza de apartamentos Airbnb. Frontend-first com Next.js App Router, Route Handlers como backend mock, shadcn/ui + Tailwind CSS, testes com Vitest + Playwright.
+Sistema de gestão para empresa de limpeza de apartments Airbnb. Frontend-first com Next.js App Router, Route Handlers como backend mock, shadcn/ui + Tailwind CSS, testes com Vitest + Playwright.
 
 ---
 
@@ -28,15 +28,15 @@ completed_at: "2026-06-13T15:30:00Z"
 ```
 00-setup
    └── 01-login
-         ├── 02-apartamentos ──┐
-         │                     ├── 05-criar-ordem ──┬── 06-alocar-funcionario ── 07-dashboard-funcionario
-         └── 03-funcionarios ──┘                    │                                    └── 08-upload-fotos
-                  └── 04-pagina-funcionario          └── 10-dashboard-supervisor ──┐           ├── 09-status-limpeza
-                                                                                   └── 11-revisar-limpeza
-                                                                                         ├── 12-dashboard-admin
-                                                                                         └── 13-lista-a-pagar
-                                                                                               └── 14-registrar-pagamento
-                                                                                                     └── 15-historico-pagamentos
+         ├── 02-apartments ──┐
+         │                     ├── 05-create-order ──┬── 06-assign-employee ── 07-employee-dashboard
+         └── 03-employees ──┘                    │                                    └── 08-upload-photos
+                  └── 04-employee-page          └── 10-supervisor-dashboard ──┐           ├── 09-cleaning-status
+                                                                                   └── 11-review-cleaning
+                                                                                         ├── 12-admin-dashboard
+                                                                                         └── 13-payment-list
+                                                                                               └── 14-register-payment
+                                                                                                     └── 15-payment-history
 ```
 
 ---
@@ -47,11 +47,11 @@ Fases sem dependência entre si podem ser implementadas simultaneamente:
 
 | Paralelo | Fases | Pré-requisito |
 |----------|-------|---------------|
-| ✦ | 02-apartamentos + 03-funcionarios | 01-login concluída |
-| ✦ | 04-pagina-funcionario + 05-criar-ordem | 02 e 03 concluídas |
-| ✦ | 06-alocar-funcionario + 10-dashboard-supervisor | 05-criar-ordem concluída |
-| ✦ | 09-status-limpeza + 11-revisar-limpeza | 08-upload-fotos + 10-dashboard-supervisor concluídas |
-| ✦ | 12-dashboard-admin + 13-lista-a-pagar | 11-revisar-limpeza concluída |
+| ✦ | 02-apartments + 03-employees | 01-login concluída |
+| ✦ | 04-employee-page + 05-create-order | 02 e 03 concluídas |
+| ✦ | 06-assign-employee + 10-supervisor-dashboard | 05-create-order concluída |
+| ✦ | 09-cleaning-status + 11-review-cleaning | 08-upload-photos + 10-supervisor-dashboard concluídas |
+| ✦ | 12-admin-dashboard + 13-payment-list | 11-review-cleaning concluída |
 
 ---
 
@@ -61,8 +61,8 @@ Fases sem dependência entre si podem ser implementadas simultaneamente:
 |------|--------|--------|-------------|
 | 00 | Setup do Projeto | completed | 2026-06-13 |
 | 01 | Tela de Login | completed | 2026-06-13 |
-| 02 | CRUD de Apartamentos | completed | 2026-06-13 |
-| 03 | CRUD de Funcionários | pending | — |
+| 02 | CRUD de Apartments | completed | 2026-06-13 |
+| 03 | CRUD de Funcionários | completed | 2026-06-13 |
 | 04 | Página do Funcionário | pending | — |
 | 05 | Admin cria Ordem de Limpeza | pending | — |
 | 06 | Supervisor aloca Funcionário | pending | — |

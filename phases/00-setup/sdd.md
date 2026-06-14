@@ -42,8 +42,8 @@ remove(collection: string, id: string): boolean
 ```
 src/lib/types.ts              (criar)
 src/lib/mock-store.ts         (criar)
-src/lib/mock-data/apartamentos.ts   (criar)
-src/lib/mock-data/funcionarios.ts   (criar)
+src/lib/mock-data/apartments.ts   (criar)
+src/lib/mock-data/employees.ts   (criar)
 src/lib/mock-data/ordens.ts         (criar)
 src/app/globals.css           (modificar — aplicar tema)
 vitest.config.ts              (criar)
@@ -80,7 +80,7 @@ export interface Apartamento {
   ativo: boolean
 }
 
-export interface Funcionario {
+export interface Employee {
   id: string
   nome: string
   email: string
@@ -111,7 +111,7 @@ export interface Aprovacao {
 export interface Pagamento {
   id: string
   ordemId: string
-  funcionarioId: string
+  employeeId: string
   valorBase: number
   valorExtra: number
   observacao?: string
@@ -124,7 +124,7 @@ export interface Pagamento {
 export interface OrdemLimpeza {
   id: string
   apartamentoId: string
-  funcionarioId?: string   // null quando status = CRIADA
+  employeeId?: string   // null quando status = CRIADA
   status: StatusOrdem
   dataAgendada: string     // ISO 8601
   observacoes?: string

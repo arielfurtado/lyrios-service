@@ -26,8 +26,8 @@ Ambiente de desenvolvimento pronto com Next.js, shadcn/ui, Vitest e Playwright c
       ├── types.ts
       ├── mock-store.ts
       └── mock-data/
-          ├── apartamentos.ts
-          ├── funcionarios.ts
+          ├── apartments.ts
+          ├── employees.ts
           └── ordens.ts
   tests/
   ├── unit/
@@ -68,8 +68,8 @@ Setup completo quando:
 1. `npm run build` termina sem erros TypeScript
 2. `npm test -- --coverage` passa com cobertura ≥ 80% em mock-store.ts
 3. `npx playwright test` passa (smoke test verde)
-4. Arquivo src/lib/types.ts existe com os tipos: Apartamento, Funcionario, OrdemLimpeza, FotoLimpeza, Aprovacao, Pagamento, StatusOrdem, Perfil, ContaBancaria
-5. Mock data contém pelo menos: 3 apartamentos, 1 admin, 1 supervisor, 2 funcionários, 4 ordens em status diferentes
+4. Arquivo src/lib/types.ts existe com os tipos: Apartamento, Employee, OrdemLimpeza, FotoLimpeza, Aprovacao, Pagamento, StatusOrdem, Perfil, ContaBancaria
+5. Mock data contém pelo menos: 3 apartments, 1 admin, 1 supervisor, 2 funcionários, 4 ordens em status diferentes
 ```
 
 ## Checklist de Saída
@@ -78,7 +78,7 @@ Setup completo quando:
 - [ ] `npx playwright test` verde
 - [ ] `src/lib/types.ts` com todos os tipos do domínio exportados
 - [ ] `src/lib/mock-store.ts` com funções: `getAll`, `getById`, `create`, `update`, `remove`
-- [ ] Mock data com IDs consistentes entre coleções (ordens referenciam apartamentos e funcionários existentes)
+- [ ] Mock data com IDs consistentes entre coleções (ordens referenciam apartments e funcionários existentes)
 - [ ] Tema shadcn/ui aplicado em `src/app/globals.css`
 - [ ] Atualizar `phases/README.md` tabela de status
 - [ ] Atualizar frontmatter deste arquivo: `status: "completed"`, `completed_at`

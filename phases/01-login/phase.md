@@ -18,7 +18,7 @@ Porta de entrada do sistema. Seletor de perfil mock (sem senha). Middleware prot
 - [ ] Botão "Entrar" desabilitado sem seleção; habilitado com perfil selecionado
 - [ ] Route Handler `POST /api/auth/mock-login`
 - [ ] Sessão salva em cookie httpOnly
-- [ ] Middleware Next.js protegendo `/admin/*`, `/supervisor/*`, `/funcionario/*`
+- [ ] Middleware Next.js protegendo `/admin/*`, `/supervisor/*`, `/employee/*`
 - [ ] Redirecionamento por perfil após login
 - [ ] Botão de logout no header (componente compartilhado)
 
@@ -66,7 +66,7 @@ ENTÃO ser redirecionado para /supervisor/dashboard
 
 DADO selecionar "Funcionário"
 QUANDO clicar em Entrar
-ENTÃO ser redirecionado para /funcionario/dashboard
+ENTÃO ser redirecionado para /employee/dashboard
 
 DADO não estar autenticado
 QUANDO acessar /admin/dashboard diretamente

@@ -23,10 +23,10 @@ ENTÃO redirecionar para /supervisor/dashboard
 
 DADO perfil = FUNCIONARIO
 QUANDO login bem-sucedido
-ENTÃO redirecionar para /funcionario/dashboard
+ENTÃO redirecionar para /employee/dashboard
 
 DADO ausência de cookie de sessão
-QUANDO acessar qualquer rota /admin/*, /supervisor/*, /funcionario/*
+QUANDO acessar qualquer rota /admin/*, /supervisor/*, /employee/*
 ENTÃO redirecionar para /login
 
 DADO cookie de sessão ADMIN presente
@@ -43,7 +43,7 @@ ENTÃO deletar cookie de sessão e redirecionar para /login
 ```
 POST /api/auth/mock-login
   request:  { perfil: 'ADMIN' | 'SUPERVISOR' | 'FUNCIONARIO' }
-  response: { ok: true, perfil: Perfil, funcionarioId: string }
+  response: { ok: true, perfil: Perfil, employeeId: string }
   cookie:   session=<token> (httpOnly, path=/)
   erro:     400 { ok: false, error: 'perfil inválido' }
 
@@ -74,7 +74,7 @@ tests/e2e/01-login.spec.ts                    (criar)
 const rotasProtegidas = {
   '/admin': 'ADMIN',
   '/supervisor': 'SUPERVISOR',
-  '/funcionario': 'FUNCIONARIO',
+  '/employee': 'FUNCIONARIO',
 }
 // Se sem cookie → /login
 // Se perfil não corresponde ao prefixo → dashboard do perfil do cookie
