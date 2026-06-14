@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import type { Employee } from '@/lib/types'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -16,6 +17,7 @@ import {
 
 interface EmployeesTableProps {
   employees: Employee[]
+  detailBasePath?: string
   onEdit: (employee: Employee) => void
   onToggleActive: (employee: Employee) => void
 }
@@ -29,7 +31,7 @@ function getInitials(name: string): string {
     .join('')
 }
 
-export function EmployeesTable({ employees, onEdit, onToggleActive }: EmployeesTableProps) {
+export function EmployeesTable({ employees, detailBasePath = '/admin/employees', onEdit, onToggleActive }: EmployeesTableProps) {
   const [search, setSearch] = useState('')
 
   const filtered = search.trim()
@@ -80,7 +82,14 @@ export function EmployeesTable({ employees, onEdit, onToggleActive }: EmployeesT
                     )}
                   </div>
                 </TableCell>
-                <TableCell className="font-medium">{emp.name}</TableCell>
+                <TableCell className="font-medium">
+                  <Link
+                    href={`${detailBasePath}/${emp.id}`}
+                    className="hover:underline"
+                  >
+                    {emp.name}
+                  </Link>
+                </TableCell>
                 <TableCell className="text-muted-foreground">{emp.email}</TableCell>
                 <TableCell>
                   <Badge variant="outline">{emp.role}</Badge>

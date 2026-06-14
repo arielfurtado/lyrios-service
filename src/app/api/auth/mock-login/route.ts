@@ -13,12 +13,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'invalid role' }, { status: 400 })
   }
 
-  const sessionData = JSON.stringify({ role, employeeId: `mock-${role.toLowerCase()}` })
+  const ROLE_EMPLOYEE_ID: Record<Role, string> = {
+    ADMIN: 'user-admin',
+    SUPERVISOR: 'user-supervisor',
+    EMPLOYEE: 'user-emp-1',
+  }
+  const employeeId = ROLE_EMPLOYEE_ID[role as Role]
+
+  const sessionData = JSON.stringify({ role, employeeId })
 
   const response = NextResponse.json({
     ok: true,
     role,
-    employeeId: `mock-${role.toLowerCase()}`,
+    employeeId,
     redirectTo: dashboardByRole(role as Role),
   })
 

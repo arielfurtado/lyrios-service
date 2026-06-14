@@ -1,12 +1,14 @@
-import { Header } from '@/components/layout/Header'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { COOKIE_NAME, getEmployeeIdFromCookie } from '@/lib/auth'
 
-export default function EmployeeDashboard() {
-  return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Header />
-      <main className="flex-1 p-6">
-        <h1 className="text-2xl font-bold text-gray-900">Employee Dashboard</h1>
-      </main>
-    </div>
-  )
+export default async function EmployeeDashboard() {
+  const cookieStore = await cookies()
+  const employeeId = getEmployeeIdFromCookie(cookieStore.get(COOKIE_NAME)?.value)
+
+  if (employeeId) {
+    redirect(`/employee/employees/${employeeId}`)
+  }
+
+  redirect('/login')
 }

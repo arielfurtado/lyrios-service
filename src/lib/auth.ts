@@ -8,6 +8,16 @@ const ROUTE_ROLE: Record<string, Role> = {
   '/employee': 'EMPLOYEE',
 }
 
+export function getEmployeeIdFromCookie(cookieValue: string | undefined): string | null {
+  if (!cookieValue) return null
+  try {
+    const data = JSON.parse(cookieValue)
+    return data?.employeeId ?? null
+  } catch {
+    return null
+  }
+}
+
 export function getRoleFromCookie(cookieValue: string | undefined): Role | null {
   if (!cookieValue) return null
   try {

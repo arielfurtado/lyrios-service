@@ -1,10 +1,10 @@
 ---
 phase: "04-employee-page"
 title: "Página do Funcionário"
-status: "pending"
+status: "completed"
 depends_on: ["03-employees"]
 parallel_with: ["05-create-order"]
-completed_at: null
+completed_at: "2026-06-13T21:41:00Z"
 ---
 
 # Phase 04 — Página do Funcionário

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import type { Employee } from '@/lib/types'
-import { getById, update } from '@/lib/mock-store'
+import type { Employee, CleaningOrder } from '@/lib/types'
+import { getById, getAll, update } from '@/lib/mock-store'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -13,7 +13,12 @@ export async function GET(_request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: 'not found' }, { status: 404 })
   }
 
-  return NextResponse.json(employee)
+  const orders = getAll<CleaningOrder>('orders')
+    .filter((o) => o.employeeId === id)
+    .sort((a, b) => new Date(b.scheduledAt).getTime() - new Date(a.scheduledAt).getTime())
+    .slice(0, 10)
+
+  return NextResponse.json({ employee, orders })
 }
 
 export async function PATCH(request: NextRequest, { params }: Params) {
