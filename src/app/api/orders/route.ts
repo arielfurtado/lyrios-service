@@ -3,9 +3,12 @@ import type { NextRequest } from 'next/server'
 import type { CleaningOrder } from '@/lib/types'
 import { getAll, getById, create } from '@/lib/mock-store'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url)
+  const employeeId = searchParams.get('employeeId')
   const orders = getAll<CleaningOrder>('orders')
-  return NextResponse.json(orders)
+  const filtered = employeeId ? orders.filter((o) => o.employeeId === employeeId) : orders
+  return NextResponse.json(filtered)
 }
 
 export async function POST(request: NextRequest) {
