@@ -1,10 +1,10 @@
 ---
 phase: "06-assign-employee"
 title: "Supervisor aloca Funcionário"
-status: "pending"
+status: "completed"
 depends_on: ["03-employees", "05-create-order"]
 parallel_with: ["10-supervisor-dashboard"]
-completed_at: null
+completed_at: "2026-06-14"
 ---
 
 # Phase 06 — Supervisor aloca Funcionário

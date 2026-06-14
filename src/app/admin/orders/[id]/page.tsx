@@ -5,29 +5,48 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Header } from '@/components/layout/Header'
 import { OrderDetail } from '@/components/orders/OrderDetail'
+import { AssignEmployee } from '@/components/orders/AssignEmployee'
 import type { CleaningOrder, Apartment, Employee } from '@/lib/types'
 
 export default function OrderDetailPage() {
   const { id } = useParams<{ id: string }>()
   const [order, setOrder] = useState<CleaningOrder | null>(null)
   const [apartment, setApartment] = useState<Apartment | undefined>()
-  const [employee, setEmployee] = useState<Employee | undefined>()
+  const [assignedEmployee, setAssignedEmployee] = useState<Employee | undefined>()
+  const [availableEmployees, setAvailableEmployees] = useState<Employee[]>([])
 
   useEffect(() => {
     fetch(`/api/orders/${id}`)
       .then((r) => r.json())
       .then(async (o: CleaningOrder) => {
         setOrder(o)
-        const [apt, emp] = await Promise.all([
+        const [apt, employees] = await Promise.all([
           fetch(`/api/apartments/${o.apartmentId}`).then((r) => r.json()),
-          o.employeeId
-            ? fetch(`/api/employees/${o.employeeId}`).then((r) => r.json())
-            : Promise.resolve(undefined),
+          fetch('/api/employees?activeOnly=true&role=EMPLOYEE').then((r) => r.json()),
         ])
         setApartment(apt)
-        setEmployee(emp)
+        setAvailableEmployees(employees)
+
+        if (o.employeeId) {
+          const { employee: emp } = await fetch(`/api/employees/${o.employeeId}`).then((r) => r.json())
+          setAssignedEmployee(emp)
+        }
       })
   }, [id])
+
+  async function handleAssign(employeeId: string) {
+    const res = await fetch(`/api/orders/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ employeeId, status: 'ALLOCATED' }),
+    })
+    const updatedOrder: CleaningOrder = await res.json()
+    setOrder(updatedOrder)
+    const { employee: emp } = await fetch(`/api/employees/${employeeId}`).then((r) => r.json())
+    setAssignedEmployee(emp)
+  }
+
+  const canAssign = order?.status === 'CREATED' || order?.status === 'ALLOCATED'
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -43,7 +62,16 @@ export default function OrderDetailPage() {
           </Link>
         </div>
         {order ? (
-          <OrderDetail order={order} apartment={apartment} employee={employee} />
+          <div className="flex flex-col gap-4">
+            <OrderDetail order={order} apartment={apartment} employee={assignedEmployee} />
+            {canAssign && (
+              <AssignEmployee
+                employees={availableEmployees}
+                assignedEmployee={assignedEmployee}
+                onAssign={handleAssign}
+              />
+            )}
+          </div>
         ) : (
           <p className="text-gray-500">Loading...</p>
         )}
