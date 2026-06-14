@@ -64,7 +64,7 @@ Fases sem dependência entre si podem ser implementadas simultaneamente:
 | 02 | CRUD de Apartments | completed | 2026-06-13 |
 | 03 | CRUD de Funcionários | completed | 2026-06-13 |
 | 04 | Página do Funcionário | completed | 2026-06-13 |
-| 05 | Admin cria Ordem de Limpeza | pending | — |
+| 05 | Admin cria Ordem de Limpeza | completed | 2026-06-13 |
 | 06 | Supervisor aloca Funcionário | pending | — |
 | 07 | Dashboard do Funcionário | pending | — |
 | 08 | Upload de Fotos | pending | — |

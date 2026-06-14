@@ -1,10 +1,10 @@
 ---
 phase: "05-create-order"
 title: "Admin cria Ordem de Limpeza"
-status: "pending"
+status: "completed"
 depends_on: ["02-apartments"]
 parallel_with: ["04-employee-page"]
-completed_at: null
+completed_at: "2026-06-13T23:25:00Z"
 ---
 
 # Phase 05 — Admin cria Ordem de Limpeza

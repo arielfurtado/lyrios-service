@@ -1,5 +1,27 @@
 import { describe, it, expect } from 'vitest'
-import { getRoleFromCookie, isRouteAllowed, dashboardByRole } from '@/lib/auth'
+import { getEmployeeIdFromCookie, getRoleFromCookie, isRouteAllowed, dashboardByRole } from '@/lib/auth'
+
+describe('getEmployeeIdFromCookie', () => {
+  it('returns null when cookie is absent', () => {
+    expect(getEmployeeIdFromCookie(undefined)).toBeNull()
+  })
+
+  it('returns null for empty cookie', () => {
+    expect(getEmployeeIdFromCookie('')).toBeNull()
+  })
+
+  it('returns null for invalid JSON', () => {
+    expect(getEmployeeIdFromCookie('not-json')).toBeNull()
+  })
+
+  it('returns null when employeeId is absent', () => {
+    expect(getEmployeeIdFromCookie(JSON.stringify({ role: 'ADMIN' }))).toBeNull()
+  })
+
+  it('returns employeeId when present in cookie', () => {
+    expect(getEmployeeIdFromCookie(JSON.stringify({ employeeId: 'user-emp-1' }))).toBe('user-emp-1')
+  })
+})
 
 describe('getRoleFromCookie', () => {
   it('returns null when cookie is absent', () => {

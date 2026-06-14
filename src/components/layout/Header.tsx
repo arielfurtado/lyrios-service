@@ -11,6 +11,7 @@ const NAV_LINKS: Record<string, NavLink[]> = {
     { href: '/admin/dashboard', label: 'Dashboard' },
     { href: '/admin/apartments', label: 'Apartments' },
     { href: '/admin/employees', label: 'Employees' },
+    { href: '/admin/orders/new', label: 'Orders' },
   ],
   '/supervisor': [
     { href: '/supervisor/dashboard', label: 'Dashboard' },
