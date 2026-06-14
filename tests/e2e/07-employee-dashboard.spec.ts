@@ -11,9 +11,21 @@ async function loginAsEmployee(page: import('@playwright/test').Page) {
 }
 
 test.describe('Employee Dashboard', () => {
-  test.beforeEach(async ({ page }) => {
+  test.beforeAll(async ({ browser }) => {
+    // Pre-warm the employee dashboard route so Next.js module compilation
+    // does not race with the in-memory store during the actual tests.
+    const page = await browser.newPage()
     await loginAsEmployee(page)
     await page.waitForLoadState('networkidle')
+    await page.close()
+  })
+
+  test.beforeEach(async ({ page }) => {
+    const ordersLoaded = page.waitForResponse(
+      (r) => r.url().includes('/api/orders?employeeId=') && r.status() === 200,
+    )
+    await loginAsEmployee(page)
+    await ordersLoaded
   })
 
   test('shows employee name in header', async ({ page }) => {
@@ -24,7 +36,7 @@ test.describe('Employee Dashboard', () => {
   test('allocated order appears in "My Cleanings" section', async ({ page }) => {
     const myCleaningsSection = page.getByTestId('section-my-cleanings')
     await expect(myCleaningsSection).toBeVisible()
-    await expect(myCleaningsSection.getByTestId('status-badge-ALLOCATED')).toBeVisible({ timeout: 10000 })
+    await expect(myCleaningsSection.getByTestId('status-badge-ALLOCATED').first()).toBeVisible({ timeout: 10000 })
   })
 
   test('"In Review" section shows empty state when no orders awaiting approval', async ({ page }) => {
@@ -46,8 +58,8 @@ test.describe('Employee Dashboard', () => {
 
   test('"Open" link navigates to /employee/orders/[id]', async ({ page }) => {
     const myCleaningsSection = page.getByTestId('section-my-cleanings')
-    await expect(myCleaningsSection.getByRole('link', { name: 'Open' })).toBeVisible({ timeout: 10000 })
-    await myCleaningsSection.getByRole('link', { name: 'Open' }).click()
+    await expect(myCleaningsSection.getByRole('link', { name: 'Open' }).first()).toBeVisible({ timeout: 10000 })
+    await myCleaningsSection.getByRole('link', { name: 'Open' }).first().click()
     await expect(page).toHaveURL(/\/employee\/orders\//)
   })
 })

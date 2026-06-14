@@ -24,6 +24,11 @@ function seed() {
 
 seed()
 
+export function resetStore() {
+  stores.clear()
+  seed()
+}
+
 export function getAll<T extends WithId>(collection: string): T[] {
   return Array.from(getStore(collection).values()) as T[]
 }

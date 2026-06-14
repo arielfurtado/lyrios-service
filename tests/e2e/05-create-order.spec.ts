@@ -36,6 +36,7 @@ test.describe('Create Cleaning Order', () => {
     await page.goto('/admin/orders/new')
     await page.getByLabel('Apartment').click()
     const options = page.getByRole('option')
+    await expect(options.first()).toBeVisible()
     const count = await options.count()
     expect(count).toBeGreaterThan(0)
     for (let i = 0; i < count; i++) {

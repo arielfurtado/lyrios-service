@@ -61,7 +61,15 @@ test.describe('Employees — CRUD', () => {
     await loginAsAdmin(page)
     await page.goto('/admin/employees')
 
-    const row = page.locator('tr', { hasText: 'Maria Cleaner' })
+    await page.getByRole('button', { name: 'New Employee' }).click()
+    await page.getByLabel('Name', { exact: true }).fill('Phone Edit Test')
+    await page.getByLabel('Email').fill('phone.edit@test.com')
+    await page.getByLabel('Profile').click()
+    await page.getByRole('option', { name: 'Employee' }).click()
+    await page.getByRole('button', { name: 'Save' }).click()
+    await expect(page.getByText('Phone Edit Test')).toBeVisible()
+
+    const row = page.locator('tr', { hasText: 'Phone Edit Test' })
     await row.getByRole('button', { name: 'Edit' }).click()
     await expect(page.getByRole('heading', { name: 'Edit Employee' })).toBeVisible()
 
