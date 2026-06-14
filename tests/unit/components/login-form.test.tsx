@@ -19,7 +19,7 @@ describe('LoginForm', () => {
     const user = userEvent.setup()
     render(<LoginForm onSubmit={vi.fn()} />)
     await user.click(screen.getByLabelText('Role'))
-    await user.click(screen.getByRole('option', { name: 'Admin' }))
+    await user.click(await screen.findByRole('option', { name: 'Admin' }))
     expect(screen.getByRole('button', { name: 'Sign In' })).not.toBeDisabled()
   })
 
@@ -28,7 +28,7 @@ describe('LoginForm', () => {
     const onSubmit = vi.fn()
     render(<LoginForm onSubmit={onSubmit} />)
     await user.click(screen.getByLabelText('Role'))
-    await user.click(screen.getByRole('option', { name: 'Supervisor' }))
+    await user.click(await screen.findByRole('option', { name: 'Supervisor' }))
     await user.click(screen.getByRole('button', { name: 'Sign In' }))
     expect(onSubmit).toHaveBeenCalledWith('SUPERVISOR')
   })

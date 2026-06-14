@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+
 interface AvatarUploadProps {
   preview: string | null
   name: string
@@ -25,9 +27,9 @@ export function AvatarUpload({ preview, name, onChange }: AvatarUploadProps) {
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center text-gray-600 font-semibold text-xl">
+      <div className="relative w-20 h-20 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center text-gray-600 font-semibold text-xl">
         {preview ? (
-          <img src={preview} alt="Avatar preview" className="w-full h-full object-cover" />
+          <Image src={preview} alt="Avatar preview" fill className="object-cover" unoptimized />
         ) : (
           <span aria-label="Avatar initials">{getInitials(name)}</span>
         )}

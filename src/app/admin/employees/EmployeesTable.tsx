@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { Employee } from '@/lib/types'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -70,12 +71,14 @@ export function EmployeesTable({ employees, detailBasePath = '/admin/employees',
             {filtered.map((emp) => (
               <TableRow key={emp.id}>
                 <TableCell>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
+                  <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
                     {emp.avatarUrl ? (
-                      <img
+                      <Image
                         src={emp.avatarUrl}
                         alt={emp.name}
-                        className="h-full w-full object-cover"
+                        fill
+                        className="object-cover"
+                        unoptimized
                       />
                     ) : (
                       <span>{getInitials(emp.name)}</span>

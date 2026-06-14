@@ -12,7 +12,7 @@ async function loginAsAdmin(page: import('@playwright/test').Page) {
 test.describe('Employees — CRUD', () => {
   test('shows employees table with mock data', async ({ page }) => {
     await loginAsAdmin(page)
-    await page.goto('/admin/funcionarios')
+    await page.goto('/admin/employees')
     await expect(page.getByText('Alex Admin')).toBeVisible()
     await expect(page.getByText('Maria Cleaner')).toBeVisible()
     await expect(page.getByText('John Cleaner')).toBeVisible()
@@ -20,7 +20,7 @@ test.describe('Employees — CRUD', () => {
 
   test('create new employee and it appears in the table', async ({ page }) => {
     await loginAsAdmin(page)
-    await page.goto('/admin/funcionarios')
+    await page.goto('/admin/employees')
     await page.getByRole('button', { name: 'New Employee' }).click()
     await expect(page.getByRole('heading', { name: 'New Employee' })).toBeVisible()
 
@@ -39,7 +39,7 @@ test.describe('Employees — CRUD', () => {
 
   test('new employee persists after logout and re-login', async ({ page }) => {
     await loginAsAdmin(page)
-    await page.goto('/admin/funcionarios')
+    await page.goto('/admin/employees')
     await page.getByRole('button', { name: 'New Employee' }).click()
 
     await page.getByLabel('Name', { exact: true }).fill('Persistent Worker')
@@ -53,13 +53,13 @@ test.describe('Employees — CRUD', () => {
     await expect(page).toHaveURL('/login')
 
     await loginAsAdmin(page)
-    await page.goto('/admin/funcionarios')
+    await page.goto('/admin/employees')
     await expect(page.getByText('Persistent Worker')).toBeVisible()
   })
 
   test('edit employee phone and it updates in the table', async ({ page }) => {
     await loginAsAdmin(page)
-    await page.goto('/admin/funcionarios')
+    await page.goto('/admin/employees')
 
     const row = page.locator('tr', { hasText: 'Maria Cleaner' })
     await row.getByRole('button', { name: 'Edit' }).click()
@@ -76,7 +76,7 @@ test.describe('Employees — CRUD', () => {
 
   test('deactivate employee changes badge to Inactive', async ({ page }) => {
     await loginAsAdmin(page)
-    await page.goto('/admin/funcionarios')
+    await page.goto('/admin/employees')
 
     // Use a unique name/email per run to avoid mock store state from previous runs
     const ts = Date.now()
